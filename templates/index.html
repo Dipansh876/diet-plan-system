@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Diet System</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* 🌄 Background Image */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061') no-repeat center center/cover;
+    color: white;
+}
+
+/* 🌫️ Overlay for readability */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+}
+
+/* Glass UI */
+.container {
+    padding: 20px;
+}
+
+.box {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(0,255,150,0.3);
+}
+
+/* Advanced Diet Section */
+.advanced-diet {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(0,255,150,0.1);
+    box-shadow: 0 0 20px rgba(0,255,150,0.5);
+}
+
+.advanced-diet h2 {
+    text-align: center;
+    color: #00ffcc;
+}
+
+/* Buttons */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #00ffcc, #00ccff);
+    color: black;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+    <div class="loader-content">
+        <h2>🤖 AI is analyzing...</h2>
+        <div class="spinner"></div>
+        <p id="thinkingText">Processing...</p>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="camera">
+    <h1>📷 CAMERA</h1>
+    <video id="camera" autoplay></video>
+    <div class="btn-group">
+        <button onclick="startCamera()">Start Camera</button>
+        <button onclick="capture()">Capture</button>
+    </div>
+    <canvas id="canvas" style="display:none;"></canvas>
+</div>
+
+<div class="row">
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="file" id="image">
+    <input type="number" id="height" placeholder="Height (cm)">
+</div>
+
+<div class="grid">
+
+<div class="box large"><h3>🥗 VEG DIET</h3><div id="vegDiet"></div></div>
+<div class="box small"><h3>📊 Category</h3><div id="category"></div></div>
+<div class="box small"><h3>⚖️ BMI</h3><div id="bmi"></div></div>
+<div class="box small"><h3>❌ Avoid</h3><div id="suggest"></div></div>
+<div class="box large"><h3>🍗 NON-VEG</h3><div id="nonvegDiet"></div></div>
+
+<div class="box medium"><h3>📅 Schedule</h3><div id="schedule"></div></div>
+<div class="box medium"><h3>🤖 AI Suggestion</h3><div id="ai"></div></div>
+
+</div>
+
+<!-- 🌟 ADVANCED DIET PLAN -->
+<div class="advanced-diet">
+    <h2>🔥 Advanced AI Diet Plan</h2>
+    <div id="advancedPlan">
+        <p>Breakfast: Oats + Fruits + Green Tea</p>
+        <p>Lunch: Brown Rice + Dal + Salad</p>
+        <p>Snack: Nuts + Protein Shake</p>
+        <p>Dinner: Grilled Veggies / Chicken + Soup</p>
+        <p>💧 Drink 3–4 Liters Water Daily</p>
+    </div>
+</div>
+
+<div class="graph">
+<canvas id="myChart"></canvas>
+</div>
+
+<div class="center">
+<button onclick="analyze()" class="analyze-btn">🚀 Analyze</button>
+</div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
